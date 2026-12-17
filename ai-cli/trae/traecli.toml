@@ -1,12 +1,28 @@
-default_permissions = ":workspace"
 approval_policy = "on-request"
 approvals_reviewer = "auto_review"
+default_permissions = ":workspace"
 
 [features]
+terminal_resize_reflow = true
+memories = true
+goals = true
+prevent_idle_sleep = true
 fullscreen = true
+daemon_auto_start = true
 
 [tui]
+status_line = ["model-with-reasoning", "context-remaining", "current-dir", "git-branch", "ide-context", "used-tokens", "thread-title"]
+status_line_use_colors = true
+theme = "auto"
 resume_cwd = "session"
+notification_condition = "always"
+prompt_suggestions = true
+session_picker_view = "dense"
+
+[tui.statusline]
+type = "builtin"
+separate_mode_line = false
+show_mode_line = true
 
 [tui.fullscreen]
 output_verbose = "minimal"
@@ -17,7 +33,10 @@ diff_sidebar_enabled = false
 edited_files_default_expanded = false
 
 [tui.keymap.composer]
-submit = "cmd-enter"
+submit = ["cmd-enter","alt-s"]
 
 [plugins."herdr-traex@local"]
+enabled = true
+
+[plugins."rtk@traex-bd-plugins"]
 enabled = true

@@ -1,20 +1,15 @@
 {
-  "enableWorkflows": true,
   "env": {
-    "API_TIMEOUT_MS": "600000",
-    "CLAUDE_CODE_AUTO_MODE_SERVER": "false",
-    "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC": "1"
+    "CLAUDE_CODE_AUTO_MODE_SERVER": "0"
   },
-  "language": "chinese",
+  "language": "Chinese",
   "permissions": {
-    "defaultMode": "auto",
-    "allow": [
-      "mcp__agent-recall__*"
-    ]
+    "defaultMode": "auto"
   },
   "statusLine": {
-    "command": "~/.claude/statusline.sh",
-    "type": "command"
+    "type": "command",
+    "command": "bash ~/.claude/statusline-command.sh",
+    "hideVimModeIndicator": true
   },
   "theme": "auto",
   "tui": "fullscreen"

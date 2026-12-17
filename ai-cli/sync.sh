@@ -21,8 +21,8 @@ TRAE_DIR="$SCRIPT_DIR/trae"
 mkdir -p "$CLAUDE_DIR" "$CODEX_DIR" "$TRAE_DIR"
 
 # ---------- 可直接整文件复制的纯偏好文件 ----------
-cp "$HOME_DIR/.claude/keybindings.json" "$CLAUDE_DIR/keybindings.json"
-cp "$HOME_DIR/.claude/statusline.sh"    "$CLAUDE_DIR/statusline.sh"
+cp "$HOME_DIR/.claude/keybindings.json"        "$CLAUDE_DIR/keybindings.json"
+cp "$HOME_DIR/.claude/statusline-command.sh"   "$CLAUDE_DIR/statusline-command.sh"
 cp "$HOME_DIR/.codex/keybindings.json"  "$CODEX_DIR/keybindings.json"
 
 # ---------- 混合配置文件：白名单抽取 ----------
@@ -49,6 +49,10 @@ for k in CLAUDE_KEEP:
             claude_out["env"] = env
     else:
         claude_out[k] = claude[k]
+# statusLine.command 里的本机绝对路径归一化为 ~，保证跨机器可移植
+sl = claude_out.get("statusLine")
+if isinstance(sl, dict) and isinstance(sl.get("command"), str):
+    sl["command"] = sl["command"].replace(home + "/", "~/", 1)
 with open(os.path.join(cdir, "settings.json"), "w") as f:
     json.dump(claude_out, f, indent=2, ensure_ascii=False)
     f.write("\n")

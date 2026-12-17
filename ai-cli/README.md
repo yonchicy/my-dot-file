@@ -20,8 +20,8 @@ bash ai-cli/sync.sh
 | 仓库文件 | 来源 | 说明 |
 | --- | --- | --- |
 | `claude/keybindings.json` | `~/.claude/keybindings.json` | 快捷键（完整复制） |
-| `claude/statusline.sh` | `~/.claude/statusline.sh` | 状态栏脚本（完整复制） |
-| `claude/settings.json` | `~/.claude/settings.json` | 仅保留 env 白名单键、language、permissions、statusLine、theme、tui |
+| `claude/statusline-command.sh` | `~/.claude/statusline-command.sh` | 状态栏脚本（完整复制） |
+| `claude/settings.json` | `~/.claude/settings.json` | 仅保留 env 白名单键、language、permissions、statusLine（路径归一化为 `~`）、theme、tui |
 | `codex/keybindings.json` | `~/.codex/keybindings.json` | 桌面端快捷键（完整复制） |
 | `codex/config.toml` | `~/.codex/config.toml` | 仅保留 features、desktop 外观、memories、tui（含状态栏与 `tui.keymap` 终端快捷键）、plugins 开关 |
 | `trae/traecli.toml` | `~/.trae/traecli.toml` | 仅保留权限策略、features、tui（含 `tui.keymap` 快捷键）、plugins 开关 |
@@ -36,11 +36,11 @@ bash ai-cli/sync.sh
 
 ## 在新机器上恢复
 
-- **可直接复制**：`keybindings.json`、`statusline.sh`
+- **可直接复制**：`keybindings.json`、`statusline-command.sh`
   ```bash
-  cp ai-cli/claude/keybindings.json ~/.claude/
-  cp ai-cli/claude/statusline.sh    ~/.claude/
-  cp ai-cli/codex/keybindings.json  ~/.codex/
+  cp ai-cli/claude/keybindings.json      ~/.claude/
+  cp ai-cli/claude/statusline-command.sh ~/.claude/
+  cp ai-cli/codex/keybindings.json       ~/.codex/
   ```
 - **需手动合并（勿整文件覆盖）**：`settings.json` / `config.toml` / `traecli.toml`
   是脱敏片段，缺少模型、登录凭证、hooks、项目信任等。请先完成各工具登录并选好模型，再把其中的
